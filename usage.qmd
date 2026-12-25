@@ -1,10 +1,5 @@
 ---
-title: "Team"
-subtitle: "Team grid layout component for Quarto"
-description: "A quarto shortcode extension to add team layouts for html and revealjs formats"
-author: "Roy Francis"
-date: last-modified
-date-format: DD-MMM-YYYY
+title: Usage
 number-sections: true
 team:
   - team:
@@ -103,6 +98,32 @@ team:
       name: Koa Amin
       image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
       description: President
+  - image-options:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      image_size: 220px
+      image_radius: 20px
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+    - name: Nicole Shields
+      image: https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg
+      image_radius: 0
+  - profile-links:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      description: President
+      links:
+        email: koa@example.com
+        website: https://example.com
+        github: octocat
+        linkedin: koa-amin
+        orcid: 0000-0002-1825-0097
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+      description: Vice President
+      links:
+        website: https://example.com
+        github: octocat
 format:
   html:
    css: styles.css
@@ -341,6 +362,112 @@ The classes are appended to the existing built-in classes (`team-name`, and `tea
 {{< team team-a name_class="fst-italic" image_class="rounded shadow-sm border" description_class="text-decoration-line-through" >}}
 
 The classes in this example come from [Bootstrap](https://getbootstrap.com/docs/5.0/utilities/text/), but you can add your own as well.
+
+### Image size and border radius
+
+Images are 180 pixels wide and round by default. Use the `image_size` and `image_radius` shortcode arguments to change all images in a team.
+
+```lua
+{{{< team team-a image_size="110px" image_radius="15px" >}}}
+```
+
+{{< team team-a image_size="110px" image_radius="15px" >}}
+
+Set them on a member to change only that image. A member's own value is used before the team's value, so both can be combined.
+
+```yaml
+---
+team:
+  - image-options:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      image_size: 220px
+      image_radius: 20px
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+    - name: Nicole Shields
+      image: https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg
+      image_radius: 0
+---
+
+{{{< team image-options image_size="140px" >}}}
+```
+
+{{< team image-options image_size="140px" >}}
+
+- `image_size` is a CSS length such as `120px` or `8em`. A number without a unit is in pixels.
+- `image_radius` is a CSS length or a percentage. `50%` gives a circle and `0` gives square corners.
+- The columns are as wide as the largest image in the team.
+
+### Spacing
+
+Use the `gap` shortcode argument to change the space between members, both across and down. It is a CSS length such as `40px` or `2em`, and a number without a unit is in pixels.
+
+```lua
+{{{< team team-a image_size="110px" gap="40px" >}}}
+```
+
+{{< team team-a image_size="110px" gap="40px" >}}
+
+### Alignment and columns
+
+Use `align` to put the team to the `left`, `center` or `right`. The last row is aligned in the same way.
+
+```lua
+{{{< team team-a image_size="110px" align="center" >}}}
+```
+
+{{< team team-a image_size="110px" align="center" >}}
+
+Use `columns` to set the number of members per row. By default, the row holds as many members as fit.
+
+```lua
+{{{< team team-a image_size="110px" columns=3 align="center" >}}}
+```
+
+{{< team team-a image_size="110px" columns=3 align="center" >}}
+
+If the images are too wide for the number of columns, they shrink to fit. On narrow screens, the members wrap to fewer per row.
+
+### Profile links
+
+Set `links` on a member to show icons below the description.
+
+```yaml
+---
+team:
+  - profile-links:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      description: President
+      links:
+        email: koa@example.com
+        website: https://example.com
+        github: octocat
+        linkedin: koa-amin
+        orcid: 0000-0002-1825-0097
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+      description: Vice President
+      links:
+        website: https://example.com
+        github: octocat
+---
+
+{{{< team profile-links >}}}
+```
+
+{{< team profile-links >}}
+
+- The supported links are `email`, `website`, `github`, `linkedin` and `orcid`. They are always shown in this order.
+- A user name or ID is enough for `github`, `linkedin` and `orcid`. A full URL also works.
+- In a shortcode with a single member, the links are written as JSON.
+
+```lua
+{{{< team name="Koa Amin" image="https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg" links='{"email":"koa@example.com","github":"octocat"}' >}}}
+```
+
+{{< team name="Koa Amin" image="https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg" links='{"email":"koa@example.com","github":"octocat"}' >}}
 
 ### Item IDs
 

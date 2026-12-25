@@ -1,17 +1,62 @@
 ---
-title: "Team"
-subtitle: "Team grid layout component for Quarto"
-description: "A quarto shortcode extension to add team layouts for html and revealjs formats"
-format: html
+title: quarto-team
+subtitle: Add team profiles to Quarto documents
+team:
+  - demo:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      description: President
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+      description: Vice President
+    - name: Nicole Shields
+      image: https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg
+      description: Contractor
 ---
+
+## Features
+
+- Responsive grid of team members with photo, name and description
+- Links on photos and names, and icons for email, website, GitHub, LinkedIn and ORCID
+- Adjustable photo size and border radius, for a whole team or a single member
+- Adjustable spacing, alignment and number of columns
+- Members defined in YAML metadata or inline in the shortcode
+- Markdown and HTML in names and descriptions
+- Custom CSS classes for names, photos and descriptions
 
 ## Install
 
 - Requires Quarto >= 1.4.0
-- In the root of the quarto project, run in terminal:
+- In the root of the Quarto project, run in the terminal:
 
-  ```
-  quarto add royfrancis/quarto-team
-  ```
+```bash
+quarto add royfrancis/quarto-team
+```
 
-This will install the extension under the `_extensions` subdirectory. See 'usage' document for details on how to use the shortcode.
+This installs the extension in the `_extensions` folder.
+
+## Usage
+
+Define a team in the document YAML, then place it anywhere with the shortcode. An image can be a local file or a URL.
+
+````markdown
+---
+team:
+  - demo:
+    - name: Koa Amin
+      image: koa.jpg
+      description: President
+    - name: Albert Parker
+      image: albert.jpg
+      description: Vice President
+    - name: Nicole Shields
+      image: nicole.jpg
+      description: Contractor
+---
+
+{{{< team demo >}}}
+````
+
+{{< team demo >}}
+
+See [Usage](usage.qmd) for examples, try the options in the [Playground](playground.qmd), and see the [README](https://github.com/royfrancis/quarto-team#options) for all options.
