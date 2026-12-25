@@ -2,14 +2,48 @@
 
 :root {
   --team-dim: 180px;
+  --team-radius: 50%;
+  --team-gap: 1rem;
+  --team-min: 6rem;
 }
 
 .quarto-team .team-parent {
   display: -ms-grid;
   display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, var(--team-dim));
+  gap: var(--team-gap);
+  grid-template-columns: repeat(auto-fit, min(100%, var(--team-col, var(--team-dim))));
   align-items: start;
+}
+
+/* Used when the alignment or number of columns is set */
+.quarto-team .team-flex {
+  --team-width: var(--team-col, var(--team-dim));
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.quarto-team .team-flex > * {
+  width: min(100%, var(--team-width));
+}
+
+.quarto-team .team-columns {
+  max-width: calc(var(--team-columns) * var(--team-width) + (var(--team-columns) - 1) * var(--team-gap));
+}
+
+/* Members shrink to fit the row, down to a minimum width, and then wrap */
+.quarto-team .team-columns > * {
+  width: min(100%, var(--team-width), max(var(--team-min), (100% - (var(--team-columns) - 1) * var(--team-gap)) / var(--team-columns) - 0.1px));
+}
+
+.quarto-team .team-align-center {
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.quarto-team .team-align-right {
+  justify-content: flex-end;
+  margin-left: auto;
 }
 
 .quarto-team .team-child {
@@ -30,9 +64,10 @@
 .quarto-team .team-child img {
   -o-object-fit: cover;
   object-fit: cover;
-  border-radius: 50%;
+  border-radius: var(--team-radius);
   margin-bottom: 0.5em;
-  height: var(--team-dim);
+  aspect-ratio: 1 / 1;
+  height: auto;
   width: var(--team-dim);
   max-width: 100%;
 }
@@ -60,12 +95,36 @@
   line-height: 1.2em;
 }
 
+.quarto-team .team-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5em;
+  margin-top: 0.5em;
+  line-height: 1;
+}
+
+.quarto-team .team-links a {
+  color: inherit;
+  opacity: 0.75;
+}
+
+.quarto-team .team-links a:hover {
+  opacity: 1;
+}
+
+.quarto-team .team-links svg {
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
+}
+
 .quarto-team .team-child a:hover {
   -webkit-filter: brightness(0.85);
   filter: brightness(0.85);
 }
 
-.quarto-team .team-error {
+.team-error {
   padding: 0.75rem 1rem;
   border: 1px solid #f5c6cb;
   border-radius: 6px;

@@ -126,6 +126,95 @@ function M.content_to_inlines(value)
   return pandoc.Inlines({ pandoc.Str(pandoc.utils.stringify(value)) })
 end
 
+local length_units = {
+  px = true, em = true, rem = true, ex = true, ch = true,
+  vw = true, vh = true, vmin = true, vmax = true,
+  cm = true, mm = true, ["in"] = true, pt = true, pc = true,
+}
+
+--- Read a non-negative CSS length. A number without a unit is taken as pixels.
+--- @param value any
+--- @param allow_percent boolean
+--- @return string|nil
+function M.css_length(value, allow_percent)
+  local text = pandoc.utils.stringify(value):match("^%s*(.-)%s*$")
+  local number, unit = text:match("^([%d%.]+)([%a%%]*)$")
+  if number == nil or tonumber(number) == nil then return nil end
+
+  if unit == "" then return number .. "px" end
+  if unit == "%" then return allow_percent and text or nil end
+  return length_units[unit:lower()] and text or nil
+end
+
+--- Read the image size and corner radius from shortcode kwargs or a team item.
+--- @param source table
+--- @return table|nil, string|nil
+function M.image_style(source)
+  local style = {}
+
+  if not M.is_empty(source.image_size) then
+    style.size = M.css_length(M.get_kwarg(source, "image_size"), false)
+    if style.size == nil or tonumber(style.size:match("^[%d%.]+")) == 0 then
+      return nil, "'image_size' must be a CSS length above zero, such as 120px or 8em."
+    end
+  end
+
+  if not M.is_empty(source.image_radius) then
+    style.radius = M.css_length(M.get_kwarg(source, "image_radius"), true)
+    if style.radius == nil then
+      return nil, "'image_radius' must be a CSS length or percentage, such as 10px or 50%."
+    end
+  end
+
+  return style, nil
+end
+
+--- Read the image style, spacing, alignment and columns for a whole team from shortcode kwargs.
+--- @param kwargs table
+--- @return table|nil, string|nil
+function M.team_style(kwargs)
+  local style, style_error = M.image_style(kwargs)
+  if style == nil then return nil, style_error end
+
+  if not M.is_empty(kwargs.gap) then
+    style.gap = M.css_length(M.get_kwarg(kwargs, "gap"), false)
+    if style.gap == nil then
+      return nil, "'gap' must be a CSS length, such as 30px or 2em."
+    end
+  end
+
+  local align = M.get_kwarg(kwargs, "align")
+  if align ~= "" then
+    if align ~= "left" and align ~= "center" and align ~= "right" then
+      return nil, "'align' must be left, center or right."
+    end
+    style.align = align
+  end
+
+  local columns = M.get_kwarg(kwargs, "columns")
+  if columns ~= "" then
+    if not columns:match("^[1-9]%d*$") then
+      return nil, "'columns' must be a whole number above zero."
+    end
+    style.columns = columns
+  end
+
+  return style, nil
+end
+
+--- Build a style attribute from the values that are set as CSS variables.
+--- @param style table
+--- @return string
+function M.style_attr(style)
+  local css = {}
+  if style.size then table.insert(css, "--team-dim: " .. style.size .. ";") end
+  if style.radius then table.insert(css, "--team-radius: " .. style.radius .. ";") end
+  if style.columns then table.insert(css, "--team-columns: " .. style.columns .. ";") end
+  if style.gap then table.insert(css, "--team-gap: " .. style.gap .. ";") end
+  if #css == 0 then return "" end
+  return ' style="' .. table.concat(css, " ") .. '"'
+end
+
 --- Build a stable DOM id for one team item.
 --- If an explicit id is provided, that value is used as-is after string conversion.
 --- @param team_id string
