@@ -1,0 +1,547 @@
+---
+title: Playground
+subtitle: Try out the extension options interactively
+format:
+  html:
+    page-layout: full
+    toc: false
+execute:
+  echo: false
+  warning: false
+  error: false
+resources:
+  - _extensions/team/team.css
+---
+
+<link rel="stylesheet" href="_extensions/team/team.css">
+<script src="https://cdn.jsdelivr.net/npm/htl@0.3.1/dist/htl.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/inputs@0.12/dist/inputs.min.js"></script>
+
+<style>
+.pg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.pg-controls,
+.pg-output {
+  min-width: 0;
+}
+
+/* Dark checkboxes and date pickers */
+.quarto-dark .pg-controls {
+  color-scheme: dark;
+}
+
+/* Labels sit above the inputs, so that long option names fit */
+.pg-controls form[class] {
+  flex-wrap: wrap;
+  width: 100%;
+  min-height: 0;
+  margin: 0 0 0.75rem;
+  font-family: inherit;
+}
+
+.pg-controls form[class] label {
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--bs-body-color);
+}
+
+.pg-controls form[class] > label {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 0.25rem;
+}
+
+/* Toggles have the checkbox first, then the name */
+.pg-controls form[class*="-toggle"] {
+  flex-flow: row-reverse nowrap;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.pg-controls form[class*="-toggle"] > label {
+  width: auto;
+  align-self: center;
+  padding: 0;
+}
+
+.pg-controls :is(select, textarea, input:is([type="text"], [type="number"], [type="date"])) {
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-sm);
+  padding: 0.25rem 0.5rem;
+}
+
+.pg-controls :is(select, textarea, input:is([type="text"], [type="number"], [type="date"])):focus {
+  border-color: var(--bs-primary);
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.pg-controls :is(input[type="checkbox"], input[type="radio"]) {
+  flex-shrink: 0;
+  accent-color: var(--bs-primary);
+}
+
+.pg-controls input[type="range"] {
+  appearance: none;
+  height: 1rem;
+  background: transparent;
+}
+
+.pg-controls input[type="range"]::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  background: var(--bs-border-color);
+  border-radius: 1rem;
+}
+
+.pg-controls input[type="range"]::-moz-range-track {
+  height: 0.5rem;
+  background: var(--bs-border-color);
+  border-radius: 1rem;
+}
+
+.pg-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.25rem;
+  background: var(--bs-primary);
+  border-radius: 1rem;
+}
+
+.pg-controls input[type="range"]::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  background: var(--bs-primary);
+  border: 0;
+  border-radius: 1rem;
+}
+
+.pg-controls details {
+  margin-bottom: 1rem;
+}
+
+.pg-controls summary {
+  margin-bottom: 0.5rem;
+  color: var(--bs-body-color);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.member-options {
+  display: none;
+}
+
+.form-note {
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+  margin: 0.5rem 0 1.25rem;
+}
+
+.snippet {
+  max-height: 20rem;
+  margin-top: 0.75rem;
+  overflow: auto;
+}
+
+@media (min-width: 992px) {
+  .pg-grid {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  /* Stays below the navbar and scrolls on its own */
+  .pg-controls {
+    position: sticky;
+    top: 4.75rem;
+    align-self: start;
+    max-height: calc(100vh - 5.5rem);
+    /* Room for the scrollbar and the outline of the selected input */
+    margin-left: -0.25rem;
+    padding: 0 0.5rem 0.25rem 0.25rem;
+    overflow: auto;
+  }
+}
+</style>
+
+::: {#link-icons style="display:none"}
+{{< team name="Icons" image="preview.webp" links='{"email":"a","website":"b","github":"c","linkedin":"d","orcid":"e"}' >}}
+:::
+
+::: {.pg-grid}
+::: {.pg-controls}
+```{ojs}
+Inputs = window.Inputs
+```
+
+<details open><summary>Members</summary>
+
+```{ojs}
+viewof count = Inputs.range([1, 6], {
+  label: "number of members",
+  value: 3,
+  step: 1
+})
+
+viewof namesText = Inputs.textarea({
+  label: "names (one per line)",
+  value: samples.map((d) => d.name).join("\n"),
+  rows: 6
+})
+
+viewof descriptionsText = Inputs.textarea({
+  label: "descriptions (one per line)",
+  value: samples.map((d) => d.description).join("\n"),
+  rows: 6
+})
+
+viewof photosText = Inputs.textarea({
+  label: "photo URLs (one per line)",
+  placeholder: "Empty lines use the example photos",
+  rows: 2
+})
+```
+
+</details>
+
+<details open><summary>Images and layout</summary>
+
+```{ojs}
+viewof size = Inputs.range([40, 320], {
+  label: "image_size (px)",
+  value: 180,
+  step: 10
+})
+
+viewof radius = Inputs.range([0, 50], {
+  label: "image_radius (%)",
+  value: 50,
+  step: 1
+})
+
+viewof gap = Inputs.range([0, 100], {
+  label: "gap (px)",
+  value: 16,
+  step: 2
+})
+
+viewof align = Inputs.select(["left", "center", "right"], {
+  label: "align",
+  value: "left"
+})
+
+viewof columns = Inputs.select([0, 1, 2, 3, 4, 5, 6], {
+  label: "columns",
+  value: 0,
+  format: (d) => d || "Fit the page"
+})
+
+viewof own = Inputs.select([0, 1, 2, 3, 4, 5, 6], {
+  label: "set one member separately",
+  value: 0,
+  format: (d) => d ? `Member ${d}` : "None"
+})
+```
+
+::: {.member-options}
+
+```{ojs}
+viewof ownSize = Inputs.range([40, 320], {
+  label: "image_size for this member (px)",
+  value: 240,
+  step: 10
+})
+
+viewof ownRadius = Inputs.range([0, 50], {
+  label: "image_radius for this member (%)",
+  value: 10,
+  step: 1
+})
+```
+
+:::
+
+</details>
+
+<details open><summary>Links</summary>
+
+```{ojs}
+viewof nameUrl = Inputs.text({
+  label: "name_url for all members",
+  placeholder: "https://quarto.org"
+})
+
+viewof imageUrl = Inputs.text({
+  label: "image_url for all members",
+  placeholder: "https://quarto.org"
+})
+```
+
+```{ojs}
+viewof profileLinks = Inputs.form({
+  email: Inputs.text({label: "email for the first member", placeholder: "koa@example.com"}),
+  website: Inputs.text({label: "website for the first member", placeholder: "https://example.com"}),
+  github: Inputs.text({label: "github for the first member", value: "octocat"}),
+  linkedin: Inputs.text({label: "linkedin for the first member", placeholder: "koa-amin"}),
+  orcid: Inputs.text({label: "orcid for the first member", placeholder: "0000-0002-1825-0097"})
+})
+```
+
+</details>
+
+<details><summary>Classes</summary>
+
+```{ojs}
+viewof nameClass = Inputs.text({
+  label: "name_class",
+  placeholder: "fst-italic"
+})
+
+viewof imageClass = Inputs.text({
+  label: "image_class",
+  placeholder: "shadow border"
+})
+
+viewof descriptionClass = Inputs.text({
+  label: "description_class",
+  placeholder: "text-decoration-underline"
+})
+```
+
+</details>
+
+<details open><summary>Code</summary>
+
+```{ojs}
+viewof codeMode = Inputs.radio(["YAML", "Inline"], {
+  label: "Show the code as",
+  value: "YAML"
+})
+```
+
+</details>
+
+```{ojs}
+memberToggle = {
+  const options = document.querySelector(".member-options")
+  if (options) options.style.display = own ? "block" : "none"
+}
+```
+:::
+
+::: {.pg-output}
+```{ojs}
+preview = {
+  const frame = document.createElement("div")
+  frame.id = "preview-frame"
+  const team = document.createElement("div")
+  team.className = "quarto-team"
+  team.style.setProperty("--team-dim", `${size}px`)
+  team.style.setProperty("--team-radius", `${radius}%`)
+  team.style.setProperty("--team-gap", `${gap}px`)
+  const grid = document.createElement("div")
+  grid.className = "team-parent team-list"
+  if (columns || align !== "left") grid.classList.add("team-flex", `team-align-${align}`)
+  if (columns) {
+    grid.classList.add("team-columns")
+    team.style.setProperty("--team-columns", columns)
+  }
+  if (own && own <= count) {
+    grid.style.setProperty("--team-col", count > 1 ? `max(var(--team-dim), ${ownSize}px)` : `${ownSize}px`)
+  }
+
+  const link = (url, className, child) => {
+    if (!url) return child
+    const a = document.createElement("a")
+    a.className = className
+    a.href = url
+    a.append(child)
+    return a
+  }
+
+  members.forEach((member) => {
+    const card = document.createElement("article")
+    card.className = "team-child team-card"
+    if (member.image_size) card.style.setProperty("--team-dim", member.image_size)
+    if (member.image_radius) card.style.setProperty("--team-radius", member.image_radius)
+
+    const media = document.createElement("div")
+    media.className = "team-media"
+    const img = document.createElement("img")
+    img.src = member.image
+    img.alt = member.name
+    img.className = imageClass
+    media.append(link(member.image_url, "team-image-link", img))
+
+    const body = document.createElement("div")
+    body.className = "team-body"
+    const name = document.createElement("div")
+    name.className = `name team-name ${nameClass}`
+    name.innerHTML = mdHtml(member.name)
+    body.append(link(member.name_url, "team-name-link", name))
+    if (member.description) {
+      const description = document.createElement("div")
+      description.className = `description team-description ${descriptionClass}`
+      description.innerHTML = mdHtml(member.description)
+      body.append(description)
+    }
+    if (member.links) {
+      const links = document.createElement("div")
+      links.className = "team-links"
+      Object.entries(member.links).forEach(([key, value]) => {
+        const a = document.createElement("a")
+        a.className = "team-link"
+        a.href = /^[a-z][\w+.-]*:/i.test(value) ? value : linkTypes[key].prefix + value
+        a.title = linkTypes[key].title
+        // The icons come from the hidden team at the top of the page
+        a.append(document.querySelector(`#link-icons .team-link[title="${linkTypes[key].title}"] svg`).cloneNode(true))
+        links.append(a)
+      })
+      body.append(links)
+    }
+    card.append(media, body)
+    grid.append(card)
+  })
+
+  team.append(grid)
+  frame.append(team)
+  return frame
+}
+```
+
+```{ojs}
+note = {
+  const p = document.createElement("p")
+  p.className = "form-note"
+  p.textContent = own > count
+    ? `There is no member ${own}. Add more members, or choose another one.`
+    : "Members without a name use an example name."
+  return p
+}
+```
+
+<h2 class="fs-5">Code</h2>
+
+```{ojs}
+snippetText = {
+  const open = "{{" + "<", close = ">" + "}}"
+  const args = []
+  if (size !== 180) args.push(`image_size="${size}px"`)
+  if (radius !== 50) args.push(`image_radius="${radius}%"`)
+  if (gap !== 16) args.push(`gap="${gap}px"`)
+  if (align !== "left") args.push(`align="${align}"`)
+  if (columns) args.push(`columns=${columns}`)
+  const addClass = (name, value) => {
+    const text = value.replace(/["']/g, "").trim()
+    if (text) args.push(`${name}="${text}"`)
+  }
+  addClass("name_class", nameClass)
+  addClass("image_class", imageClass)
+  addClass("description_class", descriptionClass)
+
+  if (codeMode === "Inline") {
+    // Quotes inside the text would end the quoted JSON
+    const json = JSON.stringify(members)
+      .replace(/'/g, "\\u0027")
+      .replace(/\\"/g, "\\u0022")
+    return [open, "team", `items='${json}'`, ...args, close].join(" ")
+  }
+
+  const lines = ["---", "team:", "  - team-1:"]
+  members.forEach((member) => {
+    Object.entries(member).forEach(([name, value], i) => {
+      if (name === "links") {
+        lines.push("      links:")
+        Object.entries(value).forEach(([key, link]) => lines.push(`        ${key}: ${JSON.stringify(link)}`))
+      } else {
+        lines.push(`    ${i ? "  " : "- "}${name}: ${JSON.stringify(value)}`)
+      }
+    })
+  })
+  lines.push("---", "", [open, "team", "team-1", ...args, close].join(" "))
+  return lines.join("\n")
+}
+
+snippet = {
+  const pre = document.createElement("pre")
+  pre.className = "snippet"
+  const code = document.createElement("code")
+  code.textContent = snippetText
+  pre.appendChild(code)
+  const button = document.createElement("button")
+  button.className = "btn btn-sm btn-outline-primary"
+  button.textContent = "Copy"
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(snippetText)
+      button.textContent = "Copied"
+    } catch (e) {
+      button.textContent = "Copy failed"
+    }
+    setTimeout(() => (button.textContent = "Copy"), 1500)
+  }
+  const wrap = document.createElement("div")
+  wrap.append(button, pre)
+  return wrap
+}
+```
+
+The playground imitates the HTML output. See [Usage](usage.qmd) for more examples, such as several teams, item IDs and CSS styling.
+
+```{ojs}
+samples = [
+  {name: "Koa Amin", image: "https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg", description: "President"},
+  {name: "Albert Parker", image: "https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg", description: "Vice President"},
+  {name: "Nicole Shields", image: "https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg", description: "Contractor"},
+  {name: "Hadassah Mohmamin", image: "https://images.generated.photos/3fwZBGZRhQeeykAJPim6e-cVmzI_fw4E8MmKZqGtfpo/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTY1OTU3LmpwZw.jpg", description: "Contractor"},
+  {name: "Ariel Pererra", image: "https://images.generated.photos/KpzGCMt0exqdiIQpixMjf_GSeLyvhlsD-0DzDq85QKg/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjUzNjUxLmpwZw.jpg", description: "Human resources"},
+  {name: "Candice Gallegos", image: "https://images.generated.photos/cdXGyJ8-yGT8WjeCEjvhvcwBNjbVsB6ip8Tdj29jNtI/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MDY0ODIyLmpwZw.jpg", description: "Developer"}
+]
+```
+
+```{ojs}
+linkTypes = ({
+  email: {title: "Email", prefix: "mailto:"},
+  website: {title: "Website", prefix: ""},
+  github: {title: "GitHub", prefix: "https://github.com/"},
+  linkedin: {title: "LinkedIn", prefix: "https://www.linkedin.com/in/"},
+  orcid: {title: "ORCID", prefix: "https://orcid.org/"}
+})
+```
+
+```{ojs}
+// Render markdown to an HTML string; a single paragraph is unwrapped
+mdHtml = (text) => {
+  const html = md(Object.assign([text], {raw: [text]})).innerHTML.trim()
+  const m = html.match(/^<p>([\s\S]*)<\/p>$/)
+  return m && !m[1].includes("<p>") ? m[1] : html
+}
+```
+
+```{ojs}
+members = {
+  const lines = (text) => text.split("\n").map((line) => line.trim())
+  const names = lines(namesText), descriptions = lines(descriptionsText), photos = lines(photosText)
+  return samples.slice(0, count).map((sample, i) => {
+    const member = {name: names[i] || sample.name, image: photos[i] || sample.image}
+    if (descriptions[i]) member.description = descriptions[i]
+    if (nameUrl.trim()) member.name_url = nameUrl.trim()
+    if (imageUrl.trim()) member.image_url = imageUrl.trim()
+    if (i === 0) {
+      const links = Object.fromEntries(Object.entries(profileLinks).map(([key, value]) => [key, value.trim()]).filter(([, value]) => value))
+      if (Object.keys(links).length) member.links = links
+    }
+    if (own === i + 1) Object.assign(member, {image_size: `${ownSize}px`, image_radius: `${ownRadius}%`})
+    return member
+  })
+}
+```
+
+:::
+:::

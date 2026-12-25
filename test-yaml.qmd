@@ -1,0 +1,434 @@
+---
+title: Test YAML
+team:
+  - single:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      description: President
+  - minimal:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+  - several:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      description: President
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+      description: Vice President
+    - name: Nicole Shields
+      image: https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg
+      description: Contractor
+  - links:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      name_url: https://quarto.org
+      image_url: https://quarto.org
+  - formatting:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      description: "This is **bold** and *italic*. This is a [link](https://quarto.org)."
+    - name: "<em>Albert Parker</em>"
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+      description: "This is <b>HTML</b>."
+  - classes:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      description: President
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+      description: Vice President
+  - ids:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      id: koa
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+  - whole:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+  - one:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      image_size: 240px
+      image_radius: 10%
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+    - name: Nicole Shields
+      image: https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg
+  - both:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      image_size: 60
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+    - name: Nicole Shields
+      image: https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg
+      image_radius: 0
+  - missing:
+    - description: No name or image
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+  - invalid:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      image_size: large
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+      image_radius: round
+    - name: Nicole Shields
+      image: https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg
+  - profile-links:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      links:
+        email: koa@example.com
+        website: https://example.com
+        github: octocat
+        linkedin: koa-amin
+        orcid: 0000-0002-1825-0097
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+  - links-invalid:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      links:
+        unknown: koa
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+      links: octocat
+format:
+  html:
+    code-overflow: wrap
+    number-sections: true
+---
+
+Tests for teams that are defined in the document YAML.
+
+## Teams
+
+### Single member
+
+```yaml
+---
+team:
+  - single:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      description: President
+---
+
+{{{< team single >}}}
+```
+
+{{< team single >}}
+
+### Name and image only
+
+```yaml
+---
+team:
+  - minimal:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+---
+
+{{{< team minimal >}}}
+```
+
+{{< team minimal >}}
+
+### Several members
+
+```yaml
+---
+team:
+  - several:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      description: President
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+      description: Vice President
+    - name: Nicole Shields
+      image: https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg
+      description: Contractor
+---
+
+{{{< team several >}}}
+```
+
+{{< team several >}}
+
+### Links
+
+```yaml
+---
+team:
+  - links:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      name_url: https://quarto.org
+      image_url: https://quarto.org
+---
+
+{{{< team links >}}}
+```
+
+{{< team links >}}
+
+### Markdown and HTML
+
+```yaml
+---
+team:
+  - formatting:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      description: "This is **bold** and *italic*. This is a [link](https://quarto.org)."
+    - name: "<em>Albert Parker</em>"
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+      description: "This is <b>HTML</b>."
+---
+
+{{{< team formatting >}}}
+```
+
+{{< team formatting >}}
+
+### Custom classes
+
+```yaml
+---
+team:
+  - classes:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      description: President
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+      description: Vice President
+---
+
+{{{< team classes name_class="fst-italic" image_class="shadow border" description_class="text-decoration-underline" >}}}
+```
+
+{{< team classes name_class="fst-italic" image_class="shadow border" description_class="text-decoration-underline" >}}
+
+### Item IDs
+
+```yaml
+---
+team:
+  - ids:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      id: koa
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+---
+
+{{{< team ids >}}}
+```
+
+**Expected:** the ID of the first member ends with `-koa`, and the second gets an automatic ID
+
+{{< team ids >}}
+
+### Label as a named argument
+
+```lua
+{{{< team label="single" >}}}
+```
+
+**Expected:** the same team as in the first test
+
+{{< team label="single" >}}
+
+## Image size, border radius and spacing
+
+### Size and radius for the whole team
+
+```yaml
+---
+team:
+  - whole:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+---
+
+{{{< team whole image_size="100px" image_radius="20px" >}}}
+```
+
+{{< team whole image_size="100px" image_radius="20px" >}}
+
+### Size and radius for one member
+
+```yaml
+---
+team:
+  - one:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      image_size: 240px
+      image_radius: 10%
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+    - name: Nicole Shields
+      image: https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg
+---
+
+{{{< team one >}}}
+```
+
+**Expected:** only the first image is larger with less rounded corners
+
+{{< team one >}}
+
+### Team values and member values
+
+```yaml
+---
+team:
+  - both:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      image_size: 60
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+    - name: Nicole Shields
+      image: https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg
+      image_radius: 0
+---
+
+{{{< team both image_size="8em" image_radius="25%" >}}}
+```
+
+**Expected:** the first image is smaller, the last one has square corners, and the others use the team values
+
+{{< team both image_size="8em" image_radius="25%" >}}
+
+### Spacing for the whole team
+
+```lua
+{{{< team several image_size="100px" gap="60px" >}}}
+```
+
+**Expected:** 60 pixels between the members
+
+{{< team several image_size="100px" gap="60px" >}}
+
+## Alignment, columns and profile links
+
+### Alignment and columns
+
+```lua
+{{{< team several align="center" columns=2 >}}}
+```
+
+**Expected:** two members in the first row, and one centered below
+
+{{< team several align="center" columns=2 >}}
+
+### Profile links
+
+```yaml
+---
+team:
+  - profile-links:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      links:
+        email: koa@example.com
+        website: https://example.com
+        github: octocat
+        linkedin: koa-amin
+        orcid: 0000-0002-1825-0097
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+---
+
+{{{< team profile-links >}}}
+```
+
+**Expected:** five icons for the first member, and none for the second
+
+{{< team profile-links >}}
+
+## Errors
+
+### Unknown label
+
+```lua
+{{{< team unknown >}}}
+```
+
+**Expected:** error message
+
+{{< team unknown >}}
+
+### Missing image and name
+
+```yaml
+---
+team:
+  - missing:
+    - description: No name or image
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+---
+
+{{{< team missing >}}}
+```
+
+**Expected:** error message for the first member, and the second is shown
+
+{{< team missing >}}
+
+### Invalid image size and border radius
+
+```yaml
+---
+team:
+  - invalid:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      image_size: large
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+      image_radius: round
+    - name: Nicole Shields
+      image: https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg
+---
+
+{{{< team invalid >}}}
+```
+
+**Expected:** error messages for the first two members, and the last is shown
+
+{{< team invalid >}}
+
+### Invalid links
+
+```yaml
+---
+team:
+  - links-invalid:
+    - name: Koa Amin
+      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
+      links:
+        unknown: koa
+    - name: Albert Parker
+      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
+      links: octocat
+---
+
+{{{< team links-invalid >}}}
+```
+
+**Expected:** error messages for both members
+
+{{< team links-invalid >}}
