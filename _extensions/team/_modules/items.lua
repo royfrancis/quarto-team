@@ -50,7 +50,7 @@ function M.inline_signature(kwargs)
   }
 
   -- Only added when set, so that existing automatic ids stay the same
-  for _, key in ipairs({ "image_size", "image_radius", "gap", "align", "columns", "links" }) do
+  for _, key in ipairs({ "image_size", "image_radius", "gap", "align", "columns" }) do
     local value = utils.get_kwarg(kwargs, key)
     if value ~= "" then table.insert(parts, key .. "=" .. value) end
   end
@@ -96,7 +96,6 @@ function M.from_kwargs(kwargs, team_id)
   local name_url = kwargs.name_url
   local image_url = kwargs.image_url
   local explicit_id = utils.get_kwarg(kwargs, "id")
-  local links_json = utils.get_kwarg(kwargs, "links")
 
   local has_single_item = not utils.is_empty(name)
     or not utils.is_empty(image)
@@ -104,7 +103,6 @@ function M.from_kwargs(kwargs, team_id)
     or not utils.is_empty(name_url)
     or not utils.is_empty(image_url)
     or explicit_id ~= ""
-    or links_json ~= ""
 
   if items_json ~= "" and has_single_item then
     return nil, string.format("'%s': Use either single-item kwargs or the 'items' JSON payload, not both.", team_id)
@@ -124,18 +122,6 @@ function M.from_kwargs(kwargs, team_id)
   end
 
   if has_single_item then
-    local links = nil
-    if links_json ~= "" then
-      local ok, parsed = false, nil
-      if looks_like_json(links_json) then
-        ok, parsed = pcall(quarto.json.decode, links_json)
-      end
-      if not ok or type(parsed) ~= "table" then
-        return nil, string.format("'%s': Failed to parse 'links' JSON string.", team_id)
-      end
-      links = parsed
-    end
-
     return {
       {
         name = name,
@@ -143,7 +129,6 @@ function M.from_kwargs(kwargs, team_id)
         description = description,
         name_url = name_url,
         image_url = image_url,
-        links = links,
         id = explicit_id ~= "" and explicit_id or nil,
       },
     }, nil

@@ -170,10 +170,6 @@ resources:
 }
 </style>
 
-::: {#link-icons style="display:none"}
-{{< team name="Icons" image="preview.webp" links='{"email":"a","website":"b","github":"c","linkedin":"d","orcid":"e"}' >}}
-:::
-
 ::: {.pg-grid}
 ::: {.pg-controls}
 ```{ojs}
@@ -283,16 +279,6 @@ viewof imageUrl = Inputs.text({
 })
 ```
 
-```{ojs}
-viewof profileLinks = Inputs.form({
-  email: Inputs.text({label: "email for the first member", placeholder: "koa@example.com"}),
-  website: Inputs.text({label: "website for the first member", placeholder: "https://example.com"}),
-  github: Inputs.text({label: "github for the first member", value: "octocat"}),
-  linkedin: Inputs.text({label: "linkedin for the first member", placeholder: "koa-amin"}),
-  orcid: Inputs.text({label: "orcid for the first member", placeholder: "0000-0002-1825-0097"})
-})
-```
-
 </details>
 
 <details><summary>Classes</summary>
@@ -391,20 +377,6 @@ preview = {
       description.innerHTML = mdHtml(member.description)
       body.append(description)
     }
-    if (member.links) {
-      const links = document.createElement("div")
-      links.className = "team-links"
-      Object.entries(member.links).forEach(([key, value]) => {
-        const a = document.createElement("a")
-        a.className = "team-link"
-        a.href = /^[a-z][\w+.-]*:/i.test(value) ? value : linkTypes[key].prefix + value
-        a.title = linkTypes[key].title
-        // The icons come from the hidden team at the top of the page
-        a.append(document.querySelector(`#link-icons .team-link[title="${linkTypes[key].title}"] svg`).cloneNode(true))
-        links.append(a)
-      })
-      body.append(links)
-    }
     card.append(media, body)
     grid.append(card)
   })
@@ -456,12 +428,7 @@ snippetText = {
   const lines = ["---", "team:", "  - team-1:"]
   members.forEach((member) => {
     Object.entries(member).forEach(([name, value], i) => {
-      if (name === "links") {
-        lines.push("      links:")
-        Object.entries(value).forEach(([key, link]) => lines.push(`        ${key}: ${JSON.stringify(link)}`))
-      } else {
-        lines.push(`    ${i ? "  " : "- "}${name}: ${JSON.stringify(value)}`)
-      }
+      lines.push(`    ${i ? "  " : "- "}${name}: ${JSON.stringify(value)}`)
     })
   })
   lines.push("---", "", [open, "team", "team-1", ...args, close].join(" "))
@@ -506,16 +473,6 @@ samples = [
 ```
 
 ```{ojs}
-linkTypes = ({
-  email: {title: "Email", prefix: "mailto:"},
-  website: {title: "Website", prefix: ""},
-  github: {title: "GitHub", prefix: "https://github.com/"},
-  linkedin: {title: "LinkedIn", prefix: "https://www.linkedin.com/in/"},
-  orcid: {title: "ORCID", prefix: "https://orcid.org/"}
-})
-```
-
-```{ojs}
 // Render markdown to an HTML string; a single paragraph is unwrapped
 mdHtml = (text) => {
   const html = md(Object.assign([text], {raw: [text]})).innerHTML.trim()
@@ -533,10 +490,6 @@ members = {
     if (descriptions[i]) member.description = descriptions[i]
     if (nameUrl.trim()) member.name_url = nameUrl.trim()
     if (imageUrl.trim()) member.image_url = imageUrl.trim()
-    if (i === 0) {
-      const links = Object.fromEntries(Object.entries(profileLinks).map(([key, value]) => [key, value.trim()]).filter(([, value]) => value))
-      if (Object.keys(links).length) member.links = links
-    }
     if (own === i + 1) Object.assign(member, {image_size: `${ownSize}px`, image_radius: `${ownRadius}%`})
     return member
   })

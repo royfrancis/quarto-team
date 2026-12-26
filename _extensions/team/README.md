@@ -12,7 +12,6 @@ The `team` shortcode renders team profile grids for `html` and `revealjs` output
 
 - `_modules/dependencies.lua`: one-time HTML and revealjs dependency registration.
 - `_modules/items.lua`: team item extraction from YAML metadata and inline shortcode kwargs.
-- `_modules/links.lua`: profile links and their icons.
 - `_modules/render.lua`: HTML rendering and structured error output.
 - `_modules/utils.lua`: shared parsing, hashing, escaping, and content conversion helpers.
 

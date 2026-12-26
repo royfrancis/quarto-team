@@ -17,7 +17,7 @@ team:
 ## Features
 
 - Responsive grid of team members with photo, name and description
-- Links on photos and names, and icons for email, website, GitHub, LinkedIn and ORCID
+- Links on photos and names
 - Adjustable photo size and border radius, for a whole team or a single member
 - Adjustable spacing, alignment and number of columns
 - Members defined in YAML metadata or inline in the shortcode

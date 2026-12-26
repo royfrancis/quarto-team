@@ -108,22 +108,6 @@ team:
     - name: Nicole Shields
       image: https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg
       image_radius: 0
-  - profile-links:
-    - name: Koa Amin
-      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
-      description: President
-      links:
-        email: koa@example.com
-        website: https://example.com
-        github: octocat
-        linkedin: koa-amin
-        orcid: 0000-0002-1825-0097
-    - name: Albert Parker
-      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
-      description: Vice President
-      links:
-        website: https://example.com
-        github: octocat
 format:
   html:
    css: styles.css
@@ -428,46 +412,6 @@ Use `columns` to set the number of members per row. By default, the row holds as
 {{< team team-a image_size="110px" columns=3 align="center" >}}
 
 If the images are too wide for the number of columns, they shrink to fit. On narrow screens, the members wrap to fewer per row.
-
-### Profile links
-
-Set `links` on a member to show icons below the description.
-
-```yaml
----
-team:
-  - profile-links:
-    - name: Koa Amin
-      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
-      description: President
-      links:
-        email: koa@example.com
-        website: https://example.com
-        github: octocat
-        linkedin: koa-amin
-        orcid: 0000-0002-1825-0097
-    - name: Albert Parker
-      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
-      description: Vice President
-      links:
-        website: https://example.com
-        github: octocat
----
-
-{{{< team profile-links >}}}
-```
-
-{{< team profile-links >}}
-
-- The supported links are `email`, `website`, `github`, `linkedin` and `orcid`. They are always shown in this order.
-- A user name or ID is enough for `github`, `linkedin` and `orcid`. A full URL also works.
-- In a shortcode with a single member, the links are written as JSON.
-
-```lua
-{{{< team name="Koa Amin" image="https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg" links='{"email":"koa@example.com","github":"octocat"}' >}}}
-```
-
-{{< team name="Koa Amin" image="https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg" links='{"email":"koa@example.com","github":"octocat"}' >}}
 
 ### Item IDs
 

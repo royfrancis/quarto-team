@@ -12,19 +12,6 @@ team:
     - name: "**Nicole Shields**"
       image: https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg
       description: "This is **bold** and *italic*."
-  - yaml-links:
-    - name: Koa Amin
-      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
-      links:
-        email: koa@example.com
-        website: https://example.com
-        github: octocat
-        linkedin: koa-amin
-        orcid: 0000-0002-1825-0097
-    - name: Albert Parker
-      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
-      links:
-        github: octocat
 format:
   revealjs:
     smaller: true
@@ -71,10 +58,10 @@ format:
 
 {{< team yaml-team image_size="260px" image_radius="20px" gap="60px" >}}
 
-## S6: Alignment, columns and links
+## S6: Alignment and columns
 
 ```lua
-{{{< team yaml-links align="center" columns=2 >}}}
+{{{< team yaml-team align="center" columns=2 >}}}
 ```
 
-{{< team yaml-links align="center" columns=2 >}}
+{{< team yaml-team align="center" columns=2 >}}

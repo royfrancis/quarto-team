@@ -9,7 +9,6 @@ toc: true
 - 23-Dec-2026
 - Added `image_size` and `image_radius` for a whole team or a single member
 - Added `gap`, `align` and `columns` to set the spacing, alignment and number of members per row
-- Added `links` to show icons for email, website, GitHub, LinkedIn and ORCID
 - Fixed the style of error messages shown outside a team
 - Added a playground
 - Added inline and YAML test pages

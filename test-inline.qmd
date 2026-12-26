@@ -198,28 +198,6 @@ Tests for teams that are defined with inline shortcode arguments.
 
 {{< team items='[{"name": "Koa Amin", "image": "https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg"}, {"name": "Albert Parker", "image": "https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg"}, {"name": "Nicole Shields", "image": "https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg"}, {"name": "Hadassah Mohmamin", "image": "https://images.generated.photos/3fwZBGZRhQeeykAJPim6e-cVmzI_fw4E8MmKZqGtfpo/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTY1OTU3LmpwZw.jpg"}]' image_size="300px" columns=4 >}}
 
-## Profile links
-
-### All links
-
-```lua
-{{{< team name="Koa Amin" image="https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg" links='{"email": "koa@example.com", "website": "https://example.com", "github": "octocat", "linkedin": "koa-amin", "orcid": "0000-0002-1825-0097"}' >}}}
-```
-
-**Expected:** five icons
-
-{{< team name="Koa Amin" image="https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg" links='{"email": "koa@example.com", "website": "https://example.com", "github": "octocat", "linkedin": "koa-amin", "orcid": "0000-0002-1825-0097"}' >}}
-
-### Links in the items
-
-```lua
-{{{< team items='[{"name": "Koa Amin", "image": "https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg", "links": {"github": "octocat"}}, {"name": "Albert Parker", "image": "https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg", "links": {"github": "https://github.com/quarto-dev"}}]' >}}}
-```
-
-**Expected:** one GitHub icon for each member
-
-{{< team items='[{"name": "Koa Amin", "image": "https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg", "links": {"github": "octocat"}}, {"name": "Albert Parker", "image": "https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg", "links": {"github": "https://github.com/quarto-dev"}}]' >}}
-
 ## Errors
 
 ### No arguments
@@ -331,23 +309,3 @@ Tests for teams that are defined with inline shortcode arguments.
 **Expected:** error message
 
 {{< team name="Koa Amin" image="https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg" columns=0 >}}
-
-### Unknown link
-
-```lua
-{{{< team name="Koa Amin" image="https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg" links='{"unknown":"koa"}' >}}}
-```
-
-**Expected:** error message
-
-{{< team name="Koa Amin" image="https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg" links='{"unknown":"koa"}' >}}
-
-### Invalid links JSON
-
-```lua
-{{{< team name="Koa Amin" image="https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg" links="octocat" >}}}
-```
-
-**Expected:** error message
-
-{{< team name="Koa Amin" image="https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg" links="octocat" >}}

@@ -95,30 +95,6 @@
   line-height: 1.2em;
 }
 
-.quarto-team .team-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5em;
-  margin-top: 0.5em;
-  line-height: 1;
-}
-
-.quarto-team .team-links a {
-  color: inherit;
-  opacity: 0.75;
-}
-
-.quarto-team .team-links a:hover {
-  opacity: 1;
-}
-
-.quarto-team .team-links svg {
-  display: block;
-  width: 1.25em;
-  height: 1.25em;
-}
-
 .quarto-team .team-child a:hover {
   -webkit-filter: brightness(0.85);
   filter: brightness(0.85);

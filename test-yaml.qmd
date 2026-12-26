@@ -79,25 +79,6 @@ team:
       image_radius: round
     - name: Nicole Shields
       image: https://images.generated.photos/SX0rvAZr8bz4hiKhk2hH7N7RWPY75sFID6_mso-bTWs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/MjM4NjUxLmpwZw.jpg
-  - profile-links:
-    - name: Koa Amin
-      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
-      links:
-        email: koa@example.com
-        website: https://example.com
-        github: octocat
-        linkedin: koa-amin
-        orcid: 0000-0002-1825-0097
-    - name: Albert Parker
-      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
-  - links-invalid:
-    - name: Koa Amin
-      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
-      links:
-        unknown: koa
-    - name: Albert Parker
-      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
-      links: octocat
 format:
   html:
     code-overflow: wrap
@@ -321,9 +302,9 @@ team:
 
 {{< team several image_size="100px" gap="60px" >}}
 
-## Alignment, columns and profile links
+## Alignment and columns
 
-### Alignment and columns
+### Centered columns
 
 ```lua
 {{{< team several align="center" columns=2 >}}}
@@ -332,31 +313,6 @@ team:
 **Expected:** two members in the first row, and one centered below
 
 {{< team several align="center" columns=2 >}}
-
-### Profile links
-
-```yaml
----
-team:
-  - profile-links:
-    - name: Koa Amin
-      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
-      links:
-        email: koa@example.com
-        website: https://example.com
-        github: octocat
-        linkedin: koa-amin
-        orcid: 0000-0002-1825-0097
-    - name: Albert Parker
-      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
----
-
-{{{< team profile-links >}}}
-```
-
-**Expected:** five icons for the first member, and none for the second
-
-{{< team profile-links >}}
 
 ## Errors
 
@@ -410,25 +366,3 @@ team:
 **Expected:** error messages for the first two members, and the last is shown
 
 {{< team invalid >}}
-
-### Invalid links
-
-```yaml
----
-team:
-  - links-invalid:
-    - name: Koa Amin
-      image: https://images.generated.photos/kBmZ3-ZV_H_siHy0kJoPMXxO90it5palMqarwVB07Xc/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/NTk0MDA0LmpwZw.jpg
-      links:
-        unknown: koa
-    - name: Albert Parker
-      image: https://images.generated.photos/M9uItQDtYe_6yn-aoBV5kVdvil03ECYX-rmnGPBEUDs/rs:fit:256:256/czM6Ly9pY29uczgu/Z3Bob3Rvcy1wcm9k/LnBob3Rvcy92M18w/OTQ5ODAwLmpwZw.jpg
-      links: octocat
----
-
-{{{< team links-invalid >}}}
-```
-
-**Expected:** error messages for both members
-
-{{< team links-invalid >}}

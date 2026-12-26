@@ -7,7 +7,7 @@ A Quarto extension to add team profile grids to HTML and RevealJS documents
 ## Features
 
 - Responsive grid of team members with photo, name and description
-- Links on photos and names, and icons for email, website, GitHub, LinkedIn and ORCID
+- Links on photos and names
 - Adjustable photo size and border radius, for a whole team or a single member
 - Adjustable spacing, alignment and number of columns
 - Members defined in YAML metadata or inline in the shortcode
@@ -85,27 +85,6 @@ These shortcode arguments change the layout of the whole team:
 {{< team team-1 gap="40px" align="center" columns=3 >}}
 ```
 
-### Profile links
-
-Set `links` on a member to show icons below the description:
-
-```yaml
----
-team:
-  - team-1:
-    - name: Koa Amin
-      image: koa.jpg
-      links:
-        email: koa@example.com
-        website: https://example.com
-        github: octocat
-        linkedin: koa-amin
-        orcid: 0000-0002-1825-0097
----
-
-{{< team team-1 >}}
-```
-
 For more examples, see the [documentation](https://royfrancis.github.io/quarto-team/usage.html) and the [playground](https://royfrancis.github.io/quarto-team/playground.html).
 
 ## Options
@@ -121,7 +100,6 @@ Set for each member in the YAML or in the `items` JSON.
 | `description` | none | Text below the name. Markdown and HTML are supported |
 | `name_url` | none | Link on the name |
 | `image_url` | none | Link on the image |
-| `links` | none | Profile links shown as icons, see [Links](#links) |
 | `image_size` | team value | Width and height of the image, such as `120px` or `8em`. A number without a unit is in pixels |
 | `image_radius` | team value | Border radius of the image, such as `10px` or `50%`. A number without a unit is in pixels |
 | `id` | automatic | Last part of the HTML ID of the member |
@@ -141,19 +119,7 @@ Set for each member in the YAML or in the `items` JSON.
 | `image_class` | none | CSS classes added to the images |
 | `description_class` | none | CSS classes added to the descriptions |
 
-For a single inline member, `name`, `image`, `description`, `name_url`, `image_url`, `links` (as JSON) and `id` are also shortcode arguments. They can't be combined with `items`.
-
-### Links
-
-The icons are always shown in this order. A full URL can be used for all of them.
-
-| Link | Value | Becomes |
-|---|---|---|
-| `email` | `koa@example.com` | `mailto:koa@example.com` |
-| `website` | `https://example.com` | unchanged |
-| `github` | `octocat` | `https://github.com/octocat` |
-| `linkedin` | `koa-amin` | `https://www.linkedin.com/in/koa-amin` |
-| `orcid` | `0000-0002-1825-0097` | `https://orcid.org/0000-0002-1825-0097` |
+For a single inline member, `name`, `image`, `description`, `name_url`, `image_url` and `id` are also shortcode arguments. They can't be combined with `items`.
 
 ## Limitations
 
@@ -163,7 +129,6 @@ The icons are always shown in this order. A full URL can be used for all of them
 ## Acknowledgements
 
 - [Generated Photos](https://generated.photos/) for the example portraits
-- [Tabler Icons](https://tabler.io/icons) for the link icons, except ORCID
 - [Quarto](https://quarto.org/) for the publishing framework
 
 ---

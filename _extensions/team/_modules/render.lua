@@ -6,7 +6,6 @@ local function load_module(path)
 end
 
 local utils = load_module("_modules/utils.lua")
-local links_mod = load_module("_modules/links.lua")
 
 local M = {}
 
@@ -93,7 +92,6 @@ function M.html(team_dom_id, team_items, user_label, name_class, image_class, de
   local item_styles, item_errors = {}, {}
   for i, item in ipairs(team_items) do
     local style, style_error = utils.image_style(item)
-    style_error = style_error or links_mod.validate(item.links)
     item_errors[i] = validate_item(item, user_label, i)
       or (style_error and string.format("'%s': Item %d: %s", user_label, i, style_error))
     item_styles[i] = style or {}
@@ -167,11 +165,6 @@ function M.html(team_dom_id, team_items, user_label, name_class, image_class, de
         blocks:insert(pandoc.RawBlock("html", '<div class="description team-description' .. desc_class_extra .. '">'))
         blocks:extend(utils.content_to_blocks(item.description))
         blocks:insert(pandoc.RawBlock("html", "</div>"))
-      end
-
-      local links_html = links_mod.html(item.links, name_text)
-      if links_html ~= "" then
-        blocks:insert(pandoc.RawBlock("html", links_html))
       end
 
       blocks:insert(pandoc.RawBlock("html", "</div>"))
